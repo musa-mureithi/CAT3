@@ -1,0 +1,164 @@
+/* global box-sizing and page safe padding */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 12px;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+  -webkit-overflow-scrolling: touch;
+  overflow-x: hidden;
+  background-color: #f9f9f9;
+}
+
+/* main container: form + table horizontal */
+.app-container {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  align-items: flex-start;
+  flex-wrap: wrap; /* wrap on small screens */
+  justify-content: flex-start;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+/* form styling */
+.form-container {
+  flex: 0 0 300px; /* fixed width, shrinks on small screens */
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background-color: white;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* table container */
+.table-container {
+  flex: 1 1 auto; /* take remaining space */
+  overflow-x: auto;
+  max-height: calc(100vh - 120px);
+  padding: 6px;
+  background-color: white;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+/* form fields vertical stack */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* labels smaller and compact */
+form label {
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 2px;
+}
+
+/* inputs and textarea smaller for phone screens */
+form input,
+form textarea {
+  padding: 6px 8px;
+  font-size: 13px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  width: 100%;
+}
+
+/* radio buttons inline */
+form div {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+/* horizontal buttons container */
+.form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+/* buttons styling */
+.form-actions button {
+  padding: 8px 12px;
+  font-size: 13px;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  flex: 0 1 auto; /* shrink on small screens */
+}
+
+/* specific colors */
+.form-actions button.register-btn {
+  background-color: #4caf50;
+  color: rgb(255, 255, 255);
+}
+
+.form-actions button.reset-btn {
+  background-color: #e74c3c;
+  color: white;
+}
+
+/* button hover */
+.form-actions button:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+/* table styling */
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 13px;
+}
+
+table th,
+table td {
+  border: 1px solid #ccc;
+  padding: 6px 8px;
+  text-align: left;
+}
+
+table th {
+  background-color: #f0f0f0;
+}
+
+/* small-screen adjustments */
+@media (max-width: 480px) {
+  body {
+    padding: 6px;
+    font-size: 12px;
+  }
+
+  .app-container {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .form-container {
+    flex: 1 1 100%;
+    padding: 10px;
+  }
+
+  .table-container {
+    max-height: calc(100vh - 100px);
+    padding: 4px;
+  }
+
+  .form-actions button {
+    flex: 1 1 100%;
+    min-width: 0;
+    justify-content: center;
+  }
+}
